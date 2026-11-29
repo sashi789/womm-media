@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-11-28 20:48 UTC",
+  "pulled_at": "2026-11-29 21:12 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AaqhK_0eK2_peTAuHs14-EO\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AV7V2OVp9_3bSJQHcOKrLgh\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -258,6 +258,22 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgShx9bCEgF/"
+    },
+    {
+      "date": "2026-11-28",
+      "name": "s3outage",
+      "media_id": "17875502244643551",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgT3oDtyNc1/"
+    },
+    {
+      "date": "2026-11-29",
+      "name": "git_intro",
+      "media_id": "17962629297014722",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgVGnECPhF3/"
     }
   ]
 }
