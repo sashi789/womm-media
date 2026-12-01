@@ -1,0 +1,19 @@
+thumb_seconds: 0.8
+---
+The second visit is faster, on purpose | How does a cache know when to ask again?
+
+A cache is a saved copy kept closer, so you don't fetch it again.
+
+1. First visit: 200 OK, with Cache-Control: max-age=86400 (trust it for a day) and an ETag (a label for this version)
+2. Within the day: no request at all, your browser uses its copy
+3. After it expires: the browser asks "changed since a1b2?" and 304 Not Modified means reuse the copy, with no file sent
+
+The catch: people keep seeing an old file while their copy is fresh, so give updated files a new name. For private data, send Cache-Control: no-store.
+
+Have you ever been told to clear your cache? Tell me in the comments.
+
+Source: MDN Web Docs, HTTP caching.
+Works On My Machine, Episode 43
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#webdevelopment #caching #http #programming #techexplained

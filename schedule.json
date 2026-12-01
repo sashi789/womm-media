@@ -301,6 +301,18 @@
       "slot": "pm",
       "name": "diskfull",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-04",
+      "slot": "am",
+      "name": "cache_intro",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-04",
+      "slot": "pm",
+      "name": "almostdone",
+      "status": "queued"
     }
   ]
 }
