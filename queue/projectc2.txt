@@ -1,0 +1,24 @@
+thumb_seconds: 0.8
+---
+800+ bugs in 22 popular projects | How did AWS find them?
+
+On November 30, AWS announced Project C2: large language models combined with automated reasoning (maths that proves or disproves how a system behaves).
+
+How AWS describes it:
+1. Read the code and docs to learn what the system should do
+2. Try to prove the code does that
+3. On a mismatch: fix the understanding and loop, or report a real bug
+4. Write a test that triggers the bug, and rate its severity
+5. Build, test and prove a fix
+
+One find: a database leader checked once that it was still leader, then kept cancelling leases after losing the role.
+
+Fine print: access is limited to select customers, these are not attacker-style security holes, and the 800+ figure is AWS's own.
+
+Would you trust an AI to prove your code? Tell me in the comments.
+
+Source: aboutamazon.com, "Project C2: new AWS technique spots the rare bugs the most advanced models miss" (Nov 30, 2026).
+Works On My Machine, Episode 39
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#aws #reinvent #ai #softwaretesting #programming

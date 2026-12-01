@@ -1,0 +1,16 @@
+thumb_seconds: 0.8
+---
+"Temporary fix." | How long does temporary really last?
+
+Day 1: we'll do it properly next sprint.
+Week 3: it's in the backlog.
+Month 6: don't touch it, it works.
+Year 2: three other services depend on it.
+Year 5: it's the architecture.
+
+What is the oldest temporary fix you know? Tell me in the comments.
+
+Works On My Machine, Episode 38
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#developerhumor #programming #softwareengineering #devlife #techdebt

@@ -1,0 +1,23 @@
+thumb_seconds: 0.8
+---
+Orders arrived faster than we could handle | How does an SQS queue fix that?
+
+A queue holds work until a worker is free. (The shop numbers are made up.)
+
+One order:
+1. SendMessage puts it in the queue
+2. ReceiveMessage hands it to a worker with a receipt handle
+3. The worker processes it
+4. DeleteMessage removes it
+
+Receiving does not delete. The message is hidden (30 seconds by default); if it isn't deleted in time it comes back. Standard queues can deliver twice and don't guarantee order, so make workers safe to run twice, use a dead-letter queue for failures, and FIFO if order matters.
+
+Limits: kept 4 days by default (up to 14), visibility timeout up to 12 hours, long polling up to 20 seconds, first 1 million requests a month free.
+
+What would you put in a queue? Tell me in the comments.
+
+Source: Amazon SQS Developer Guide and pricing page.
+Works On My Machine, Episode 40
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#aws #sqs #cloudcomputing #systemdesign #backend

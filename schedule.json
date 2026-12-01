@@ -271,6 +271,24 @@
       "status": "posted",
       "link": "https://www.instagram.com/reel/DgZBSU4K5X2/",
       "media_id": "18442880500178737"
+    },
+    {
+      "date": "2026-12-01",
+      "slot": "pm",
+      "name": "tempfix",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "am",
+      "name": "projectc2",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "pm",
+      "name": "sqs",
+      "status": "queued"
     }
   ]
 }
