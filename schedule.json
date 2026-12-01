@@ -289,6 +289,18 @@
       "slot": "pm",
       "name": "sqs",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-03",
+      "slot": "am",
+      "name": "contextwin",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-03",
+      "slot": "pm",
+      "name": "diskfull",
+      "status": "queued"
     }
   ]
 }

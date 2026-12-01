@@ -1,0 +1,20 @@
+thumb_seconds: 0.8
+---
+The server was fine. The disk was full. | Why did deleting the log not help?
+
+A realistic scenario with made-up numbers: CPU and memory look normal, but every upload fails with "No space left on device".
+
+1. df -h shows the disk at 100%
+2. du shows one 47 GB debug log: debug logging was left on
+3. You delete it, and it's still full, because the app still holds the file open
+4. lsof +L1 lists deleted files that are still open
+
+Fix: restart or reload the app, turn debug logging off, rotate logs, and alert at 80%.
+
+What is the strangest thing that has filled your disk? Tell me in the comments.
+
+Reference: Red Hat knowledge base on space not freed after deleting a file.
+Works On My Machine, Episode 42
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#linux #devops #sysadmin #debugging #programming
