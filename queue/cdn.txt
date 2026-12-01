@@ -1,0 +1,19 @@
+thumb_seconds: 0.8
+---
+Your file lives far away but loads fast | How does CloudFront do it?
+
+CloudFront is AWS's content delivery network: it keeps copies of your files in edge locations close to visitors.
+
+1. A visitor's request goes to a nearby edge location
+2. No copy yet (a miss): it is fetched from your origin, often through a regional cache, and saved
+3. The next request nearby is a hit, and the origin isn't asked
+
+Copies are kept 24 hours by default; Cache-Control headers from your origin can change that. Replaced a file and still see the old one? Use a new file name, or invalidate it (first 1,000 paths a month free). Invalidation can't clear a visitor's browser cache.
+
+Where in the world are your users? Tell me in the comments.
+
+Source: Amazon CloudFront Developer Guide.
+Works On My Machine, Episode 45
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#aws #cloudfront #cdn #cloudcomputing #webdevelopment

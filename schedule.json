@@ -313,6 +313,18 @@
       "slot": "pm",
       "name": "almostdone",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-05",
+      "slot": "am",
+      "name": "cdn",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-05",
+      "slot": "pm",
+      "name": "doublecharge",
+      "status": "queued"
     }
   ]
 }

@@ -1,0 +1,20 @@
+thumb_seconds: 0.8
+---
+One tap, charged twice | How does one lost reply bill you two times?
+
+A realistic scenario with made-up values: the payment server takes the money, but its reply is lost. The app thinks nothing happened and retries. The server sees a new request and charges again.
+
+The fix, an idempotency key:
+1. Create one unique key per purchase and send it with every attempt
+2. The server saves the result under that key
+3. A retry with the same key gets the saved result, with no new charge
+
+Claim the key with a unique constraint first, so two requests arriving together can't both charge.
+
+Have you ever been charged twice? Tell me in the comments.
+
+Reference: Stripe API docs, "Idempotent requests".
+Works On My Machine, Episode 46
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#softwareengineering #api #backend #payments #systemdesign
