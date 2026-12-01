@@ -1,0 +1,20 @@
+thumb_seconds: 0.8
+---
+Your video went blurry on purpose | How does streaming change quality mid-video?
+
+It's called adaptive bitrate streaming.
+
+1. The same video is prepared in several qualities
+2. Each is cut into short pieces (Apple recommends about 6 seconds for HLS)
+3. A playlist lists the qualities and where the pieces are
+4. Your player picks the quality of each next piece based on your speed, and keeps a few seconds ready ahead
+
+Speed drops: a blurrier piece, but no freeze. The spinner appears when even the lowest quality can't keep up. Bitrates and speeds shown are example numbers.
+
+Where does your video buffer the most? Tell me in the comments.
+
+Source: Apple HLS authoring specification.
+Works On My Machine, Episode 47
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#streaming #video #networking #programming #techexplained
