@@ -1,0 +1,20 @@
+thumb_seconds: 0.8
+---
+One delete on the wrong server | How did GitLab get its database back?
+
+January 31, 2017, from GitLab's own postmortem:
+1. The secondary database fell behind and had to be rebuilt
+2. An engineer meant to wipe the secondary's data folder, but wiped the primary's. About 300 GB was gone before they stopped it
+3. The daily backups to S3 weren't there: an old pg_dump version was failing and the warning emails were rejected
+4. A snapshot taken by hand about 6 hours earlier saved them. Copying it back took about 18 hours
+5. Lost: roughly 5,000 projects, 5,000 comments and 700 new users. Git repositories and wikis were not affected
+
+Their follow-ups included hourly snapshots, automated restore testing and backup monitoring.
+
+Have you ever tested restoring your backups? Tell me in the comments.
+
+Source: GitLab, "Postmortem of database outage of January 31", about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
+Works On My Machine, Episode 50
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#casestudy #database #devops #postmortem #techexplained

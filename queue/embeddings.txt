@@ -1,0 +1,21 @@
+thumb_seconds: 0.8
+---
+It found it without matching one word | How does AI search by meaning?
+
+An embedding is a list of numbers that stands for the meaning of a text. Texts with related meanings get lists that sit close together.
+
+Search with it:
+1. Embed every article once and store the vectors
+2. Embed the question with the same model
+3. Compare (usually cosine similarity: do the two vectors point the same way?)
+4. Return the closest articles
+
+Related is not the same as correct: an old policy can score as high as the new one. For exact codes, keyword search is better, so many systems combine both. (The vector values and scores in the video are made up.)
+
+What do you search for and never find? Tell me in the comments.
+
+Sources: OpenAI embeddings guide (text-embedding-3-small returns 1,536 numbers by default); Microsoft Learn on vector and hybrid search.
+Works On My Machine, Episode 49
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#ai #embeddings #machinelearning #search #techexplained

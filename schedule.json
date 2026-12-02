@@ -341,6 +341,18 @@
       "slot": "pm",
       "name": "codecomments",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-07",
+      "slot": "am",
+      "name": "embeddings",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-07",
+      "slot": "pm",
+      "name": "gitlab2017",
+      "status": "queued"
     }
   ]
 }
