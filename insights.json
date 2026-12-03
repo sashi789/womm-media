@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-02 11:40 UTC",
+  "pulled_at": "2026-12-03 15:43 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWM3AO1ZZgw0h2rUYyLn1JY\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWB8N-rl7aF1q30TYxgLt4u\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -306,6 +306,30 @@
       "likes": 1,
       "comments": 0,
       "link": "https://www.instagram.com/reel/Dgbl_KeBFaE/"
+    },
+    {
+      "date": "2026-12-02",
+      "name": "projectc2",
+      "media_id": "17996955978062246",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgc0-bVsJyM/"
+    },
+    {
+      "date": "2026-12-02",
+      "name": "sqs",
+      "media_id": "18003688094994747",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgeKyJMAFVT/"
+    },
+    {
+      "date": "2026-12-03",
+      "name": "contextwin",
+      "media_id": "18154613572515755",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgfZwx1JpWl/"
     }
   ]
 }
