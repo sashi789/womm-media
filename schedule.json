@@ -292,7 +292,9 @@
       "date": "2026-12-02",
       "slot": "pm",
       "name": "sqs",
-      "status": "queued"
+      "status": "posted",
+      "link": "https://www.instagram.com/reel/DgeKyJMAFVT/",
+      "media_id": "18003688094994747"
     },
     {
       "date": "2026-12-03",
