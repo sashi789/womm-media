@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-03 15:43 UTC",
+  "pulled_at": "2026-12-04 21:25 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWB8N-rl7aF1q30TYxgLt4u\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUGuJlZspWVOjc3x1tfcoUs\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -303,7 +303,7 @@
       "date": "2026-12-01",
       "name": "tempfix",
       "media_id": "18020155385750762",
-      "likes": 1,
+      "likes": 2,
       "comments": 0,
       "link": "https://www.instagram.com/reel/Dgbl_KeBFaE/"
     },
@@ -311,7 +311,7 @@
       "date": "2026-12-02",
       "name": "projectc2",
       "media_id": "17996955978062246",
-      "likes": 1,
+      "likes": 2,
       "comments": 0,
       "link": "https://www.instagram.com/reel/Dgc0-bVsJyM/"
     },
@@ -327,9 +327,25 @@
       "date": "2026-12-03",
       "name": "contextwin",
       "media_id": "18154613572515755",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgfZwx1JpWl/"
+    },
+    {
+      "date": "2026-12-03",
+      "name": "diskfull",
+      "media_id": "18319052728304366",
+      "likes": 2,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DggvnjXuVHS/"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "cache_intro",
+      "media_id": "18099534068667678",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgh-pSwxpcN/"
     }
   ]
 }
