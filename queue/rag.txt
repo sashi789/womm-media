@@ -11,6 +11,7 @@ The model itself isn't retrained. Update the documents and the answers can chang
 
 What would you ask your own documents? Tell me in the comments.
 
+Source: Microsoft Learn, "Retrieval augmented generation (RAG)" concepts and Azure AI Search overview.
 Works On My Machine, Episode 55
 Follow @that_works_on_my_machine for more tech, explained simply.
 
