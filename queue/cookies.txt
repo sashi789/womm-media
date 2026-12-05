@@ -1,0 +1,19 @@
+thumb_seconds: 0.8
+---
+Websites forget you after every click | So how do you stay logged in?
+
+HTTP treats each request on its own. Cookies fill the gap:
+1. You log in
+2. The server replies with a Set-Cookie header, for example a random session ID
+3. Your browser stores it and sends it back on later requests
+4. The server looks the ID up and knows it's you
+
+Worth knowing: Max-Age or Expires sets how long it lasts, HttpOnly hides it from page scripts, Secure sends it only over HTTPS, SameSite limits cross-site sending. Third-party cookies come from content embedded from another site. (The names and values in the video are made up.)
+
+Do you accept all cookies? Tell me in the comments.
+
+Source: MDN Web Docs, "Using HTTP cookies".
+Works On My Machine, Episode 51
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#webdevelopment #cookies #http #websecurity #techexplained

@@ -365,6 +365,24 @@
       "slot": "pm",
       "name": "gitlab2017",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "am",
+      "name": "cookies",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "pm",
+      "name": "meetings",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "am",
+      "name": "pqc",
+      "status": "queued"
     }
   ]
 }

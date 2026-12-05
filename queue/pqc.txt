@@ -1,0 +1,19 @@
+thumb_seconds: 0.8
+---
+9 tech giants back one encryption warning | Why change the internet's locks now?
+
+December 2, 2026: the NSA advised an immediate move to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle jointly backed US guidance to speed up the migration.
+
+Keep it in proportion: US agencies say recent AI advances in cryptography are not an immediate and widespread threat, and not every detail is public. The concern is data recorded now and unlocked later.
+
+The new NIST standards (August 2024): ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205).
+
+Start here: list where you use RSA and elliptic curves, update your libraries, and make algorithms easy to swap.
+
+Do you know where your code uses RSA? Tell me in the comments.
+
+Sources: anthropic.com/news/joint-statement-post-quantum-cryptography; CISA, ONCD and NSA joint statement (cisa.gov, Dec 2, 2026); NIST news release, Aug 13, 2024; AP and NBC News, Dec 3, 2026.
+Works On My Machine, Episode 53
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#cybersecurity #encryption #postquantum #technews #techexplained
