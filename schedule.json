@@ -383,6 +383,24 @@
       "slot": "am",
       "name": "pqc",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "pm",
+      "name": "dynamodb",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "am",
+      "name": "rag",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "pm",
+      "name": "memleak",
+      "status": "queued"
     }
   ]
 }

@@ -1,0 +1,18 @@
+thumb_seconds: 0.8
+---
+One bad key sends every request to one place | How does DynamoDB spread your data?
+
+1. A hash of the partition key picks the partition an item lives in
+2. Items with the same partition key are kept together, ordered by the sort key
+3. One partition serves at most 1,000 write units or 3,000 read units per second
+4. A key like today's date pushes all of today's writes into one place
+
+Fix: choose a key with many values (like a customer ID), or add a suffix to a hot key and query all the suffixes when reading. DynamoDB can adapt to uneven load, but good keys matter. (The shop table and traffic numbers are made up.)
+
+SQL or NoSQL for your next app? Tell me in the comments.
+
+Source: Amazon DynamoDB Developer Guide, "Partitions and data distribution" and "Best practices for designing and using partition keys".
+Works On My Machine, Episode 54
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#aws #dynamodb #nosql #database #systemdesign

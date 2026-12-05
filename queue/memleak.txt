@@ -1,0 +1,19 @@
+thumb_seconds: 0.8
+---
+"We fixed it by restarting. Every night." | What was the nightly restart hiding?
+
+A realistic scenario with made-up values:
+1. Memory climbs all day; a 3 am restart resets it
+2. A sale doubles traffic, the limit is hit by noon, and the container is OOMKilled (exit code 137)
+3. Comparing two memory snapshots shows cached profiles piling up
+4. The cause: a cache key that included the current time, and nothing ever removed
+
+The fix: a stable key, a size limit, expiry, and an alert on the memory trend.
+
+What do you fix by restarting? Tell me in the comments.
+
+Reference: Google Kubernetes Engine docs, "Troubleshoot OOM events".
+Works On My Machine, Episode 56
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#softwareengineering #debugging #devops #memoryleak #kubernetes

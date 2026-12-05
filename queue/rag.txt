@@ -1,0 +1,17 @@
+thumb_seconds: 0.8
+---
+It never learned your files | So how does a chatbot answer from them?
+
+Retrieval-augmented generation (RAG):
+1. Cut your documents into chunks and turn each into an embedding
+2. Turn the question into an embedding and find the closest chunks
+3. Paste those chunks into the prompt and have the model answer from them
+
+The model itself isn't retrained. Update the documents and the answers can change. But a wrong or outdated chunk gives a wrong answer, and search must respect who is allowed to read what. (The handbook, leave rule and scores are made up.)
+
+What would you ask your own documents? Tell me in the comments.
+
+Works On My Machine, Episode 55
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#ai #rag #chatbot #machinelearning #techexplained
