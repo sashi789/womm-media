@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-05 21:12 UTC",
+  "pulled_at": "2026-12-06 21:09 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJ-enUgTb3Bq381BKXWno4r\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZ2_jijahRm9Vp1ft96lUs1\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -362,6 +362,22 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgkjWEUuMUd/"
+    },
+    {
+      "date": "2026-12-05",
+      "name": "doublecharge",
+      "media_id": "18666638974038337",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgl5LJFhvuX/"
+    },
+    {
+      "date": "2026-12-06",
+      "name": "streaming",
+      "media_id": "18034981379911854",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgnILRisqx5/"
     }
   ]
 }
