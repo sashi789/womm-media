@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-06 21:09 UTC",
+  "pulled_at": "2026-12-08 02:51 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZ2_jijahRm9Vp1ft96lUs1\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdI-kX1TfZ7IgoK2sbYsAAo\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -378,6 +378,22 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgnILRisqx5/"
+    },
+    {
+      "date": "2026-12-06",
+      "name": "codecomments",
+      "media_id": "18384015337243425",
+      "likes": 2,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgod9uHhIjA/"
+    },
+    {
+      "date": "2026-12-07",
+      "name": "embeddings",
+      "media_id": "18148822240720380",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgps-jMOWaY/"
     }
   ]
 }
