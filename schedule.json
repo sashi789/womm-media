@@ -388,7 +388,9 @@
       "date": "2026-12-08",
       "slot": "pm",
       "name": "meetings",
-      "status": "queued"
+      "status": "posted",
+      "link": "https://www.instagram.com/reel/Dgtnm4DAlGL/",
+      "media_id": "18098716850692833"
     },
     {
       "date": "2026-12-09",
