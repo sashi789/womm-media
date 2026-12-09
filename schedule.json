@@ -435,6 +435,36 @@
       "slot": "am",
       "name": "secgroups",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "pm",
+      "name": "connpool",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "am",
+      "name": "container",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "pm",
+      "name": "jobads",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "am",
+      "name": "temperature",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "pm",
+      "name": "crowdstrike",
+      "status": "queued"
     }
   ]
 }

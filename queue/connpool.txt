@@ -1,0 +1,17 @@
+thumb_seconds: 0.8
+---
+The database was idle and the app was stuck | What was it waiting for?
+
+A realistic scenario (not a real incident, the numbers are made up):
+1. Apps keep a pool of database connections, because opening one is slow
+2. A release has an error path that exits early and never returns the connection
+3. A few bad inputs a day slowly use up all ten connections
+4. New requests wait for a connection and time out, while the database sits at 3% CPU
+5. Raising the pool size only delayed it. The fix: always return the connection (a context manager or finally block), cap the wait, and alert on pool usage
+
+Have you ever run out of connections? Tell me in the comments.
+
+Works On My Machine, Episode 60
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#bugstory #database #backend #debugging #softwareengineering

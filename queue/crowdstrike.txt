@@ -1,0 +1,21 @@
+thumb_seconds: 0.8
+---
+78 minutes. 8.5 million Windows PCs down | How did one update do it?
+
+July 19, 2024, from CrowdStrike's own root cause analysis:
+1. A content update (Channel File 291) was sent at 04:09 UTC and pulled at 05:27 UTC
+2. The rule's template defined 21 input fields, but the sensor supplied only 20
+3. A logic error in the Content Validator let the file through
+4. The sensor read a 21st value that didn't exist (an out-of-bounds read) and, running at the core of Windows, took the whole PC down
+5. Windows hosts online in that window crashed and rebooted into the same crash. Mac and Linux were not affected
+6. Microsoft estimated about 8.5 million Windows devices, under 1% of Windows machines
+
+CrowdStrike's fixes include input-count checks at build time, bounds checks, staged rollouts and customer control over update timing.
+
+Where were you that day? Tell me in the comments.
+
+Sources: CrowdStrike, "Channel File 291 Incident Root Cause Analysis" (Aug 6, 2024); Microsoft's estimate as reported by TechCrunch and Bloomberg (Jul 20, 2024).
+Works On My Machine, Episode 64
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#casestudy #crowdstrike #devops #postmortem #techexplained

@@ -1,0 +1,21 @@
+thumb_seconds: 0.8
+---
+Ship the app and its whole little world | How does a container work?
+
+Containers, step by step:
+1. The problem: same code, different language versions and libraries on each machine
+2. A Dockerfile lists the steps. Each step becomes a layer, and the result is an image, a read-only template
+3. Running the image gives you a container, a live copy of it
+4. Containers share the host's kernel. Namespaces limit what each can see, cgroups limit the CPU and memory it can use
+5. A virtual machine boots a full operating system. A container doesn't, so it starts fast
+6. Gotcha: files written inside a container are lost when it's removed. Use a volume
+
+(The Dockerfile in the video is a small example.)
+
+Do you use Docker? Tell me in the comments.
+
+Sources: Docker documentation on images and containers; Linux namespaces and cgroups documentation.
+Works On My Machine, Episode 61
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#docker #containers #devops #softwareengineering #techexplained
