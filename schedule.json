@@ -417,6 +417,24 @@
       "slot": "pm",
       "name": "memleak",
       "status": "queued"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "am",
+      "name": "qr",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "pm",
+      "name": "refactor",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "am",
+      "name": "secgroups",
+      "status": "queued"
     }
   ]
 }

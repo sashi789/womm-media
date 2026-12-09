@@ -1,0 +1,12 @@
+thumb_seconds: 0.8
+---
+"We'll refactor it later" | What do backlog promises really mean?
+
+A translator for every promise your backlog has heard.
+
+Which one have you said this month? Tell me in the comments.
+
+Works On My Machine, Episode 58
+Follow @that_works_on_my_machine for more.
+
+#developerhumor #programmerhumor #techdebt #softwareengineering

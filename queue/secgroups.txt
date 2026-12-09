@@ -1,0 +1,21 @@
+thumb_seconds: 0.8
+---
+Every AWS server has a guest list | How does it decide who gets in?
+
+Security groups, in one minute:
+1. A security group is a virtual firewall attached to your server
+2. A new group has no inbound rules, so nothing comes in. Outbound is allowed by default
+3. A rule names a protocol, a port and who may use it (for example TCP 443 from anywhere, TCP 22 from one office IP)
+4. They are stateful: replies to allowed requests go back out automatically
+5. A rule's source can be another security group, so a database can allow only your web servers
+6. Rules only allow, there is no deny. 0.0.0.0/0 means every IPv4 address, so use it carefully
+
+(Names and IP addresses in the video are examples.)
+
+Have you ever opened a port to everyone? Tell me in the comments.
+
+Sources: AWS documentation, Amazon VPC User Guide, "Control traffic to your AWS resources using security groups", and Amazon EC2 User Guide.
+Works On My Machine, Episode 59
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#aws #cloudcomputing #cybersecurity #devops #techexplained

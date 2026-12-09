@@ -1,0 +1,20 @@
+thumb_seconds: 0.8
+---
+Scratch a QR code and it still works | How can it read data that's gone?
+
+A QR code is a grid of squares holding your data plus extra repair data:
+1. Your link becomes bytes, the bytes become squares
+2. Extra "error correction" codewords are added (Reed-Solomon maths)
+3. If a patch is damaged, the scanner rebuilds the missing pieces from the extra data
+4. The maker picks a level: L repairs about 7%, M about 15%, Q about 25%, H about 30%
+5. More repair data means a denser code. Past the limit, or with the corner squares hidden, the scan fails
+
+(The numbers 4, 7, 2, 13 in the video are a made-up example of the idea.)
+
+When did you last scan a QR code? Tell me in the comments.
+
+Sources: QR error correction level descriptions from Deloitte QR help, Seagull Scientific and Aspose documentation.
+Works On My Machine, Episode 57
+Follow @that_works_on_my_machine for more tech, explained simply.
+
+#qrcode #howitworks #techexplained #computerscience #learntocode
