@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-08 23:58 UTC",
+  "pulled_at": "2026-12-10 03:59 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AG-CgAUmtJSUK3hIzvqs3mN\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ALjFr_fLfwSYqMQpM_xK0E0\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -410,6 +410,30 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgsRvvoggRe/"
+    },
+    {
+      "date": "2026-12-08",
+      "name": "meetings",
+      "media_id": "18098716850692833",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgtnm4DAlGL/"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "pqc",
+      "media_id": "18058785041816389",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dgu2plIqmbP/"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "dynamodb",
+      "media_id": "18131226112918976",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgwMYr7s5Nm/"
     }
   ]
 }
