@@ -404,7 +404,9 @@
       "date": "2026-12-09",
       "slot": "pm",
       "name": "dynamodb",
-      "status": "queued"
+      "status": "posted",
+      "link": "https://www.instagram.com/reel/DgwMYr7s5Nm/",
+      "media_id": "18131226112918976"
     },
     {
       "date": "2026-12-10",
