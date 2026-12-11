@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-10 03:59 UTC",
+  "pulled_at": "2026-12-11 06:28 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ALjFr_fLfwSYqMQpM_xK0E0\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdtIUQqoXYjx9pLKLbquIzq\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -434,6 +434,22 @@
       "likes": 1,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgwMYr7s5Nm/"
+    },
+    {
+      "date": "2026-12-10",
+      "name": "rag",
+      "media_id": "18114360152627850",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgxbcaPPRK7/"
+    },
+    {
+      "date": "2026-12-10",
+      "name": "memleak",
+      "media_id": "18023678687970844",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/DgyxL9bT0xQ/"
     }
   ]
 }
