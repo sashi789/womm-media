@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-11 06:28 UTC",
+  "pulled_at": "2026-12-12 06:26 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdtIUQqoXYjx9pLKLbquIzq\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_ddEqQm-upL6BOOcV64rXM\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -450,6 +450,22 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/DgyxL9bT0xQ/"
+    },
+    {
+      "date": "2026-12-11",
+      "name": "qr",
+      "media_id": "17922508491521373",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dg0AN2hh-as/"
+    },
+    {
+      "date": "2026-12-11",
+      "name": "refactor",
+      "media_id": "18085564769740031",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dg1WAmPOcTa/"
     }
   ]
 }
