@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-12 06:26 UTC",
+  "pulled_at": "2026-12-13 05:08 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_ddEqQm-upL6BOOcV64rXM\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ao1gHvokklXXMc5keFxqZ0C\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -466,6 +466,22 @@
       "likes": 0,
       "comments": 0,
       "link": "https://www.instagram.com/reel/Dg1WAmPOcTa/"
+    },
+    {
+      "date": "2026-12-12",
+      "name": "secgroups",
+      "media_id": "17958941028082801",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dg2k9RCof_V/"
+    },
+    {
+      "date": "2026-12-12",
+      "name": "connpool",
+      "media_id": "18087540200710100",
+      "likes": 0,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dg3626vIRaP/"
     }
   ]
 }
