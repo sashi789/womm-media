@@ -476,13 +476,13 @@
       "date": "2026-12-14",
       "slot": "am",
       "name": "temperature",
-      "status": "queued"
+      "status": "held"
     },
     {
       "date": "2026-12-14",
       "slot": "pm",
       "name": "crowdstrike",
-      "status": "queued"
+      "status": "held"
     }
   ]
 }
