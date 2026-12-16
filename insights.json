@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-15 10:40 UTC",
+  "pulled_at": "2026-12-16 06:24 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAE08G7k5S9ngdFfnuW35uj\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhOvZE0HTp18-o11g7wfd4K\"}}",
   "reels": [
     {
       "date": "2026-11-12",
