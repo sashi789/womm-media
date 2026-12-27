@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "dry_run": false,
+  "max_dms_per_run": 10,
+  "campaigns": [
+    {
+      "slug": "qr",
+      "keyword": "QR",
+      "caption_marker": "Comment QR",
+      "pdf_url": "https://sashi789.github.io/womm-media/pdf/qr.pdf",
+      "dm_text": "Hey! Here's the PDF on how QR codes work: why they still scan when they're damaged, and how to scan safely.\n\n{url}\n\nIf it's useful, send it to someone who scans everything."
+    }
+  ]
+}

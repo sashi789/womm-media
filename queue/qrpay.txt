@@ -1,0 +1,13 @@
+thumb_seconds: 0.8
+---
+A QR code doesn't hold your money. It's a picture of text, and your payment app does the rest.
+
+Want to know more about QR? Comment QR and I'll DM you a short PDF: how it works, why it survives damage, and how to scan safely.
+
+Send this to someone who scans everything.
+
+Do you check the name before you pay?
+
+Works On My Machine, Episode 79
+
+#qrcode #howitworks #techexplained #cybersecurity #softwareengineering

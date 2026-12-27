@@ -483,6 +483,12 @@
       "slot": "pm",
       "name": "crowdstrike",
       "status": "held"
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "pm",
+      "name": "qrpay",
+      "status": "queued"
     }
   ]
 }

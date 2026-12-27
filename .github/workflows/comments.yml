@@ -1,0 +1,34 @@
+name: Send PDFs to commenters
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: list who would get a message, send nothing"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "*/20 * * * *"   # does nothing unless comments.json has "enabled": true
+permissions:
+  contents: write
+concurrency: womm-state
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reply to keyword comments
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/ci_comments.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'dry' || '' }}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add comments_state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update comment bot state" && git pull --rebase && git push)
