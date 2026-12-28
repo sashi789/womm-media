@@ -104,4 +104,20 @@ class T(unittest.TestCase):
     def test_old_state_is_migrated(self):
         bot.STATE.write_text(json.dumps({"campaigns": {"qr": {"done_comments": ["c1"], "done_users": ["ann"], "attempts": {}}}}))
         self.comment(); self.go(); self.assertEqual(self.f.sent, []); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
+    def test_real_clock_timestamps_with_microseconds(self):
+        # the bot saves times like 2026-12-28T00:15:57.529264+00:00 and must read them back next run (this crashed the live bot once)
+        self.assertEqual(bot.parse_ts("2026-12-28T00:15:57.529264+00:00"), datetime(2026, 12, 28, 0, 15, 57, 529264, tzinfo=timezone.utc))
+        self.assertEqual(bot.parse_ts("2026-12-28T05:33:46+0000"), datetime(2026, 12, 28, 5, 33, 46, tzinfo=timezone.utc))
+        self.assertEqual(bot.parse_ts("2026-12-28T05:33:46Z"), datetime(2026, 12, 28, 5, 33, 46, tzinfo=timezone.utc))
+        now = datetime(2026, 12, 28, 12, 0, 0, 123456, tzinfo=timezone.utc); self.comment(); bot.run(api=self.f, now=now, sleep=lambda s: None)
+        self.f.user_says("Ann", "g1", "pdf", 5); bot.run(api=self.f, now=now + timedelta(minutes=10, microseconds=999), sleep=lambda s: None)
+        self.assertEqual(self.kinds(), ["button", "quick"])
+    def test_a_crash_in_step_two_does_not_lose_step_one(self):
+        self.comment(); orig = bot.step_conversations
+        def boom(*a, **k): raise RuntimeError("boom")
+        bot.step_conversations = boom
+        try:
+            with self.assertRaises(RuntimeError): self.go()
+        finally: bot.step_conversations = orig
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "asked"); self.assertIn("c1", self.state()["done_comments"])
 if __name__ == "__main__": unittest.main()

@@ -35,7 +35,10 @@ def keyword_in(text, keyword):
 
 
 def parse_ts(ts):
-    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z")
+    """Instagram sends 2026-12-28T05:33:46+0000; our own saved times look like 2026-12-28T00:15:57.529264+00:00."""
+    ts = re.sub(r"Z$", "+00:00", ts)
+    ts = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", ts)
+    return datetime.fromisoformat(ts)
 
 
 def err_code(e):
@@ -237,11 +240,14 @@ def run(api=cc.call, now=None, dry=None, sleep=time.sleep):
     now = now or datetime.now(timezone.utc)
     tok, uid, me = cc.token(), cc.CFG["ig_user_id"], cc.CFG["username"].lower()
     budget = int(cfg.get("max_dms_per_run", 25))
-    opened = step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep)
-    answered = step_conversations(api, cfg, state, tok, uid, now, dry, sleep)
-    state["last_run"] = now.isoformat()
-    if not dry:
-        STATE.write_text(json.dumps(state, indent=2) + "\n")
+    opened = answered = 0
+    try:
+        opened = step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep)
+        answered = step_conversations(api, cfg, state, tok, uid, now, dry, sleep)
+    finally:                                                    # never lose what step 1 did if step 2 breaks
+        state["last_run"] = now.isoformat()
+        if not dry:
+            STATE.write_text(json.dumps(state, indent=2) + "\n")
     print(f"done: {opened} opened, {answered} answered{' (dry run)' if dry else ''}")
     return 0
 
