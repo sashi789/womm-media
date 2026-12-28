@@ -127,6 +127,8 @@ def step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep):
         for c in found:
             user = (c.get("username") or "").lower()
             known = st["users"].get(user)
+            if user in [u.lower() for u in cfg.get("allow_repeat", [])]:    # test accounts may get the PDF again
+                known = None
             if not keyword_in(c.get("text"), kw) or user == me or c["id"] in st["done_comments"]:
                 continue
             if known and (cfg.get("flow") != "direct" or known["stage"] == "done"):   # direct flow: someone stuck in the old flow may try again with a new comment

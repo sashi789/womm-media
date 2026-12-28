@@ -36,5 +36,8 @@
   ],
   "on_check_error": "honor",
   "deliver_as": "file",
-  "flow": "direct"
+  "flow": "direct",
+  "allow_repeat": [
+    "sashidhar_chary"
+  ]
 }

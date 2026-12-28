@@ -116,6 +116,10 @@ class T(unittest.TestCase):
         self.comment(); self.go(); self.assertEqual(self.kinds(), ["image"]); self.assertEqual(self.f.sent[0][2]["attachment"]["payload"]["url"], "https://x/qr.png")
         self.setUp(); c["campaigns"][0]["image_url"] = "https://x/qr.png"; bot.CONFIG.write_text(json.dumps(c)); self.f.reject = {"image"}; self.comment(); self.go(); self.assertEqual(self.kinds(), ["file"])
         self.setUp(); bot.CONFIG.write_text(json.dumps(c)); self.f.reject = {"image"}; self.f.reject_file = True; self.comment(); self.go(); self.assertEqual(self.kinds(), ["text"])
+    def test_listed_test_accounts_may_repeat(self):
+        c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; c["allow_repeat"] = ["Ann"]; bot.CONFIG.write_text(json.dumps(c))
+        self.comment("c1"); self.go(); self.comment("c2"); self.go(at=5); self.assertEqual(self.kinds(), ["file", "file"])
+        self.comment("c3", "Bob"); self.comment("c4", "Bob"); self.go(at=9); self.assertEqual(self.kinds().count("file"), 3)
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)
