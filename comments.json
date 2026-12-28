@@ -20,7 +20,6 @@
     "button": "Send me the PDF",
     "reply_word": "PDF",
     "modes": [
-      "button",
       "quick",
       "text"
     ]
@@ -31,5 +30,6 @@
     "On its way, check your DMs \ud83d\udc40",
     "Just sent it, check your DMs \u2728",
     "Check your inbox \ud83d\udce5"
-  ]
+  ],
+  "on_check_error": "honor"
 }
