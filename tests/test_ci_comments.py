@@ -98,6 +98,19 @@ class T(unittest.TestCase):
     def test_falls_back_to_a_link_if_the_file_is_refused(self):
         self.f.follows["g1"] = True; self.f.reject_file = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 2); self.go(at=3)
         self.assertEqual(self.kinds()[-1], "text"); self.assertIn("https://x/qr-abc.pdf", self.f.sent[-1][2]["text"]); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
+    def test_direct_flow_sends_the_pdf_in_the_first_message(self):
+        c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; bot.CONFIG.write_text(json.dumps(c))
+        self.comment(); self.go()
+        self.assertEqual(self.kinds(), ["file"]); self.assertEqual(self.f.sent[0][0], {"comment_id": "c1"}); self.assertEqual(self.f.sent[0][2]["attachment"]["payload"]["url"], "https://x/qr-abc.pdf")
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "done"); self.assertEqual(len(self.f.replies), 1); self.go(at=5); self.assertEqual(len(self.f.sent), 1)
+    def test_direct_flow_falls_back_to_a_link_if_files_are_refused(self):
+        c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; bot.CONFIG.write_text(json.dumps(c))
+        self.f.reject_file = True; self.comment(); self.go()
+        self.assertEqual(self.kinds(), ["text"]); self.assertIn("https://x/qr-abc.pdf", self.f.sent[0][2]["text"])
+    def test_direct_flow_lets_someone_stuck_in_the_old_flow_try_again(self):
+        c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; bot.CONFIG.write_text(json.dumps(c))
+        bot.STATE.write_text(json.dumps({"campaigns": {"qr": {"done_comments": ["old"], "users": {"ann": {"stage": "asked"}}, "attempts": {}}}}))
+        self.comment("c9"); self.go(); self.assertEqual(self.kinds(), ["file"])
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)

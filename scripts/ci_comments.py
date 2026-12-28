@@ -69,6 +69,9 @@ def send(api, uid, tok, recipient, message):
 
 
 def first_dm_messages(cfg, camp):
+    if cfg.get("flow") == "direct":      # the only reply Meta lets us send after a comment is this first one, so it carries the PDF itself
+        return [("file", {"attachment": {"type": "file", "payload": {"url": camp["pdf_url"], "is_reusable": True}}}),
+                ("text", deliver_msg(camp))]
     fd = cfg.get("first_dm", {})
     text = camp.get("first_dm_text") or fd.get("text", "Hey! 👋 Tap the button and I'll send it over.")
     title = fd.get("button", "Send me the PDF")[:20]
@@ -120,7 +123,10 @@ def step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep):
         print(f"[{slug}] media {media['id']}: {len(found)} comments")
         for c in found:
             user = (c.get("username") or "").lower()
-            if not keyword_in(c.get("text"), kw) or user == me or c["id"] in st["done_comments"] or user in st["users"]:
+            known = st["users"].get(user)
+            if not keyword_in(c.get("text"), kw) or user == me or c["id"] in st["done_comments"]:
+                continue
+            if known and (cfg.get("flow") != "direct" or known["stage"] == "done"):   # direct flow: someone stuck in the old flow may try again with a new comment
                 continue
             if (now - parse_ts(c["timestamp"])).days >= WINDOW_DAYS:
                 continue
@@ -132,7 +138,7 @@ def step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep):
                 continue
             mode, last = None, None
             for name, msg in first_dm_messages(cfg, camp):
-                if name not in cfg.get("first_dm", {}).get("modes", ["button", "quick", "text"]):
+                if cfg.get("flow") != "direct" and name not in cfg.get("first_dm", {}).get("modes", ["button", "quick", "text"]):
                     continue
                 try:
                     send(api, uid, tok, {"comment_id": c["id"]}, msg)
@@ -150,9 +156,9 @@ def step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep):
                     st["done_comments"].append(c["id"])
                 continue
             st["done_comments"].append(c["id"])
-            st["users"][user] = {"stage": "asked", "comment_id": c["id"], "mode": mode, "at": now.isoformat(), "nudges": 0, "errors": 0}
+            st["users"][user] = {"stage": "done" if cfg.get("flow") == "direct" else "asked", "comment_id": c["id"], "mode": mode, "at": now.isoformat(), "nudges": 0, "errors": 0}
             sent += 1
-            print(f"[{slug}] opened DM with @{user} ({mode} mode)")
+            print(f"[{slug}] {'sent the PDF to' if cfg.get('flow') == 'direct' else 'opened DM with'} @{user} ({mode} mode{'; as a LINK, not a file' if cfg.get('flow') == 'direct' and mode == 'text' else ''})")
             phrases = cfg.get("public_replies") or DEFAULT_PUBLIC
             try:
                 api("POST", f"{cc.GRAPH}/{c['id']}/replies", tok, {"message": phrases[zlib.crc32(c["id"].encode()) % len(phrases)]})

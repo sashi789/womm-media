@@ -34,5 +34,6 @@
     "Check your inbox \ud83d\udce5"
   ],
   "on_check_error": "honor",
-  "deliver_as": "file"
+  "deliver_as": "file",
+  "flow": "direct"
 }
