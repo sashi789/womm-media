@@ -70,8 +70,11 @@ def send(api, uid, tok, recipient, message):
 
 def first_dm_messages(cfg, camp):
     if cfg.get("flow") == "direct":      # the only reply Meta lets us send after a comment is this first one, so it carries the PDF itself
-        return [("file", {"attachment": {"type": "file", "payload": {"url": camp["pdf_url"], "is_reusable": True}}}),
-                ("text", deliver_msg(camp))]
+        out = []
+        if camp.get("image_url"):        # an image opens inside Instagram with no "you are leaving" warning
+            out.append(("image", {"attachment": {"type": "image", "payload": {"url": camp["image_url"], "is_reusable": True}}}))
+        out += [("file", {"attachment": {"type": "file", "payload": {"url": camp["pdf_url"], "is_reusable": True}}}), ("text", deliver_msg(camp))]
+        return out
     fd = cfg.get("first_dm", {})
     text = camp.get("first_dm_text") or fd.get("text", "Hey! 👋 Tap the button and I'll send it over.")
     title = fd.get("button", "Send me the PDF")[:20]

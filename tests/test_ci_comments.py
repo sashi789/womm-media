@@ -27,7 +27,7 @@ class Fake:
         if url.endswith("/replies"): self.replies.append(params["message"]); return {"id": "r"}
         if url.endswith("/messages"):
             rec, msg = json.loads(params["recipient"]), json.loads(params["message"])
-            kind = ("file" if msg.get("attachment", {}).get("type") == "file" else "button") if "attachment" in msg else ("quick" if "quick_replies" in msg else "text")
+            kind = {"file": "file", "image": "image"}.get(msg.get("attachment", {}).get("type"), "button") if "attachment" in msg else ("quick" if "quick_replies" in msg else "text")
             if kind == "file" and self.reject_file: raise RuntimeError('Meta API error 400: {"error":{"code":100,"message":"file"}}')
             if kind in self.reject: raise RuntimeError('Meta API error 400: {"error":{"code":100,"message":"unsupported"}}')
             self.sent.append((rec, kind, msg)); return {"message_id": "x"}
@@ -111,6 +111,11 @@ class T(unittest.TestCase):
         c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; bot.CONFIG.write_text(json.dumps(c))
         bot.STATE.write_text(json.dumps({"campaigns": {"qr": {"done_comments": ["old"], "users": {"ann": {"stage": "asked"}}, "attempts": {}}}}))
         self.comment("c9"); self.go(); self.assertEqual(self.kinds(), ["file"])
+    def test_direct_flow_prefers_the_image_then_the_file_then_a_link(self):
+        c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; c["campaigns"][0]["image_url"] = "https://x/qr.png"; bot.CONFIG.write_text(json.dumps(c))
+        self.comment(); self.go(); self.assertEqual(self.kinds(), ["image"]); self.assertEqual(self.f.sent[0][2]["attachment"]["payload"]["url"], "https://x/qr.png")
+        self.setUp(); c["campaigns"][0]["image_url"] = "https://x/qr.png"; bot.CONFIG.write_text(json.dumps(c)); self.f.reject = {"image"}; self.comment(); self.go(); self.assertEqual(self.kinds(), ["file"])
+        self.setUp(); bot.CONFIG.write_text(json.dumps(c)); self.f.reject = {"image"}; self.f.reject_file = True; self.comment(); self.go(); self.assertEqual(self.kinds(), ["text"])
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)
