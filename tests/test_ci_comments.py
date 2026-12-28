@@ -5,46 +5,103 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 os.environ["IG_ACCESS_TOKEN"] = "test-token"
 import ci_comments as bot
+import ci_common as cc
 
 NOW = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
-def ts(days_ago): return (NOW - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+UID = cc.CFG["ig_user_id"]
+def ts(minutes_ago=0, days_ago=0): return (NOW - timedelta(minutes=minutes_ago, days=days_ago)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+
 
 class Fake:
-    def __init__(self, comments, fail_codes=None):
-        self.comments, self.sent, self.fail = comments, [], fail_codes or {}
+    """Simulated Instagram: media, comments, conversations, follow flags; records everything the bot sends."""
+    def __init__(self):
+        self.comments = []; self.convos = {}; self.follows = {}; self.sent = []; self.replies = []
+        self.reject = set(); self.profile_error = False; self.n = 0
+    def user_says(self, username, igsid, text, after=1):
+        self.n += 1
+        c = self.convos.setdefault(igsid, {"username": username, "msgs": []})
+        c["msgs"].append({"id": f"m{self.n}", "message": text, "from": {"id": igsid}, "created_time": (NOW + timedelta(minutes=after)).strftime("%Y-%m-%dT%H:%M:%S+0000")})
     def __call__(self, method, url, tok, params):
-        if url.endswith("/media"): return {"data": [{"id": "M1", "caption": "A QR code ...\nComment QR and I'll DM you", "timestamp": ts(1)}, {"id": "M0", "caption": "other"}]}
+        if url.endswith("/media"): return {"data": [{"id": "M1", "caption": "x\nComment QR and I'll DM you", "timestamp": ts(60)}]}
         if url.endswith("/comments"): return {"data": self.comments}
+        if url.endswith("/replies"): self.replies.append(params["message"]); return {"id": "r"}
         if url.endswith("/messages"):
-            cid = json.loads(params["recipient"])["comment_id"]
-            if cid in self.fail: raise RuntimeError('Meta API error 400: {"error":{"code":%d}}' % self.fail[cid])
-            self.sent.append((cid, json.loads(params["message"])["text"])); return {"message_id": "x"}
+            rec, msg = json.loads(params["recipient"]), json.loads(params["message"])
+            kind = "button" if "attachment" in msg else ("quick" if "quick_replies" in msg else "text")
+            if kind in self.reject: raise RuntimeError('Meta API error 400: {"error":{"code":100,"message":"unsupported"}}')
+            self.sent.append((rec, kind, msg)); return {"message_id": "x"}
+        if url.endswith("/conversations"):
+            return {"data": [{"id": f"conv{g}", "participants": {"data": [{"id": UID, "username": "that_works_on_my_machine"}, {"id": g, "username": c["username"]}]}} for g, c in self.convos.items()]}
+        if "/conv" in url:
+            g = url.rsplit("/conv", 1)[1]; return {"messages": {"data": list(self.convos[g]["msgs"])}}
+        if params.get("fields", "").startswith("username,is_user_follow_business"):
+            if self.profile_error: raise RuntimeError('Meta API error 400: {"error":{"code":230,"message":"consent"}}')
+            return {"username": "u", "is_user_follow_business": self.follows.get(url.rsplit("/", 1)[1], False)}
         raise AssertionError(url)
+
 
 class T(unittest.TestCase):
     def setUp(self):
         d = Path(tempfile.mkdtemp()); bot.STATE = d / "state.json"; bot.CONFIG = d / "cfg.json"
-        bot.CONFIG.write_text(json.dumps({"enabled": True, "dry_run": False, "max_dms_per_run": 25, "campaigns": [{"slug": "qr", "keyword": "QR", "pdf_url": "https://x/qr.pdf", "dm_text": "Here: {url}"}]}))
-    def run_bot(self, f, **kw): return bot.run(api=f, now=NOW, sleep=lambda s: None, **kw)
+        bot.CONFIG.write_text(json.dumps({"enabled": True, "dry_run": False, "max_dms_per_run": 25, "require_follow": True, "page_username": "that_works_on_my_machine",
+            "campaigns": [{"slug": "qr", "keyword": "QR", "pdf_url": "https://x/qr-abc.pdf", "dm_text": "Here: {url}"}]}))
+        self.f = Fake()
+    def go(self, at=0, **kw): return bot.run(api=self.f, now=NOW + timedelta(minutes=at), sleep=lambda s: None, **kw)
+    def state(self): return json.loads(bot.STATE.read_text())["campaigns"]["qr"]
+    def comment(self, cid="c1", user="Ann", text="QR", days=0): self.f.comments.append({"id": cid, "text": text, "username": user, "timestamp": ts(5, days)})
+    def kinds(self): return [k for _, k, _ in self.f.sent]
+
     def test_keyword_matching(self):
         self.assertTrue(bot.keyword_in("qr", "QR")); self.assertTrue(bot.keyword_in("Comment QR please!", "QR")); self.assertTrue(bot.keyword_in("QR🙏", "QR"))
         self.assertFalse(bot.keyword_in("quarter", "QR")); self.assertFalse(bot.keyword_in("QRS", "QR")); self.assertFalse(bot.keyword_in("", "QR"))
-    def test_sends_once_per_person_and_not_for_others(self):
-        f = Fake([{"id": "c1", "text": "QR", "username": "A", "timestamp": ts(1)}, {"id": "c2", "text": "qr please", "username": "a", "timestamp": ts(1)},
-                  {"id": "c3", "text": "nice video", "username": "B", "timestamp": ts(1)}, {"id": "c4", "text": "QR", "username": "that_works_on_my_machine", "timestamp": ts(1)}])
-        self.run_bot(f); self.assertEqual([c for c, _ in f.sent], ["c1"]); self.assertIn("https://x/qr.pdf", f.sent[0][1])
-        f2 = Fake(f.comments); self.run_bot(f2); self.assertEqual(f2.sent, [])          # second run sends nothing
-    def test_old_comment_skipped(self):
-        f = Fake([{"id": "c1", "text": "QR", "username": "A", "timestamp": ts(8)}]); self.run_bot(f); self.assertEqual(f.sent, [])
+    def test_comment_opens_dm_with_button_and_replies_publicly_once(self):
+        self.comment(); self.go()
+        self.assertEqual(self.kinds(), ["button"]); self.assertEqual(len(self.f.replies), 1); self.assertIn("DMs", self.f.replies[0] + "DMs".join(bot.DEFAULT_PUBLIC))
+        self.assertEqual(self.f.sent[0][0], {"comment_id": "c1"}); self.assertEqual(self.state()["users"]["ann"]["stage"], "asked")
+        self.go(); self.assertEqual(len(self.f.sent), 1); self.assertEqual(len(self.f.replies), 1)       # second run: nothing new
+    def test_falls_back_from_buttons_to_quick_replies_to_text(self):
+        self.f.reject = {"button"}; self.comment(); self.go(); self.assertEqual(self.kinds(), ["quick"])
+        self.setUp(); self.f.reject = {"button", "quick"}; self.comment(); self.go(); self.assertEqual(self.kinds(), ["text"]); self.assertIn("Reply", self.f.sent[0][2]["text"])
+        self.assertEqual(self.state()["users"]["ann"]["mode"], "text")
+    def test_following_user_gets_pdf_after_tapping(self):
+        self.comment(); self.go(); self.f.follows["g1"] = True; self.f.user_says("Ann", "g1", "Send me the PDF", 2); self.go(at=5)
+        self.assertEqual(self.kinds(), ["button", "text"]); self.assertEqual(self.f.sent[1][0], {"id": "g1"}); self.assertIn("https://x/qr-abc.pdf", self.f.sent[1][2]["text"])
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "done"); self.go(at=6); self.assertEqual(len(self.f.sent), 2)
+    def test_non_follower_is_gated_until_they_follow(self):
+        self.comment(); self.go(); self.f.user_says("Ann", "g1", "Send me the PDF", 3); self.go(at=5)
+        self.assertEqual(self.kinds(), ["button", "quick"]); self.assertIn("instagram.com/that_works_on_my_machine", self.f.sent[1][2]["text"]); self.assertNotIn("qr-abc", json.dumps(self.f.sent[1]))
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "gated")
+        self.go(at=6); self.assertEqual(len(self.f.sent), 2)                                              # no new message from her: silence
+        self.f.user_says("Ann", "g1", "I'm following ✅", 7); self.go(at=8); self.assertEqual(len(self.f.sent), 3)   # still not following: nudge again
+        self.f.follows["g1"] = True; self.f.user_says("Ann", "g1", "I'm following ✅", 9); self.go(at=10)
+        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"]); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
+    def test_gives_up_after_max_nudges(self):
+        c = json.loads(bot.CONFIG.read_text()); c["max_follow_nudges"] = 2; bot.CONFIG.write_text(json.dumps(c))
+        self.comment(); self.go()
+        for i in range(4): self.f.user_says("Ann", "g1", f"hi {i}", 2 + i * 2); self.go(at=3 + i * 2)
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "gave_up"); self.assertEqual(self.kinds().count("quick"), 2)
+    def test_follow_check_error_fails_open_after_two_tries(self):
+        self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 3); self.go(at=4)
+        self.assertEqual(self.kinds(), ["button"]); self.f.user_says("Ann", "g1", "pdf?", 5); self.go(at=6)
+        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"])
+    def test_reply_older_than_window_expires(self):
+        self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
+        self.assertEqual(len(self.f.sent), 1)
+    def test_old_comment_own_comment_and_other_text_are_ignored(self):
+        self.comment("c1", "Ann", "QR", days=8); self.comment("c2", "that_works_on_my_machine", "QR"); self.comment("c3", "Bob", "nice video")
+        self.go(); self.assertEqual(self.f.sent, [])
     def test_dry_run_sends_and_records_nothing(self):
-        f = Fake([{"id": "c1", "text": "QR", "username": "A", "timestamp": ts(1)}]); self.run_bot(f, dry=True)
-        self.assertEqual(f.sent, []); self.assertFalse(bot.STATE.exists())
+        self.comment(); self.go(dry=True); self.assertEqual(self.f.sent, []); self.assertEqual(self.f.replies, []); self.assertFalse(bot.STATE.exists())
     def test_disabled_does_nothing(self):
-        bot.CONFIG.write_text(json.dumps({"enabled": False})); f = Fake([{"id": "c1", "text": "QR", "username": "A", "timestamp": ts(1)}]); self.run_bot(f); self.assertEqual(f.sent, [])
-    def test_permission_error_not_retried_forever(self):
-        f = Fake([{"id": "c1", "text": "QR", "username": "A", "timestamp": ts(1)}], {"c1": 10}); self.run_bot(f)
-        st = json.loads(bot.STATE.read_text()); self.assertIn("c1", st["campaigns"]["qr"]["done_comments"])
-    def test_budget(self):
-        bot_cfg = json.loads(bot.CONFIG.read_text()); bot_cfg["max_dms_per_run"] = 2; bot.CONFIG.write_text(json.dumps(bot_cfg))
-        f = Fake([{"id": f"c{i}", "text": "QR", "username": f"u{i}", "timestamp": ts(1)} for i in range(5)]); self.run_bot(f); self.assertEqual(len(f.sent), 2)
+        bot.CONFIG.write_text(json.dumps({"enabled": False})); self.comment(); self.go(); self.assertEqual(self.f.sent, [])
+    def test_permission_error_is_not_retried_forever(self):
+        self.f.reject = {"button", "quick", "text"}; self.comment(); self.go(); self.go(); self.go(); self.go()
+        self.assertIn("c1", self.state()["done_comments"]); self.assertEqual(self.f.sent, [])
+    def test_budget_limits_new_conversations(self):
+        c = json.loads(bot.CONFIG.read_text()); c["max_dms_per_run"] = 2; bot.CONFIG.write_text(json.dumps(c))
+        for i in range(5): self.comment(f"c{i}", f"u{i}")
+        self.go(); self.assertEqual(len(self.f.sent), 2)
+    def test_old_state_is_migrated(self):
+        bot.STATE.write_text(json.dumps({"campaigns": {"qr": {"done_comments": ["c1"], "done_users": ["ann"], "attempts": {}}}}))
+        self.comment(); self.go(); self.assertEqual(self.f.sent, []); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
 if __name__ == "__main__": unittest.main()

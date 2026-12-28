@@ -7,7 +7,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "*/20 * * * *"   # does nothing unless comments.json has "enabled": true
+    - cron: "*/5 * * * *"    # does nothing unless comments.json has "enabled": true
 permissions:
   contents: write
 concurrency: womm-state

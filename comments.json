@@ -7,8 +7,29 @@
       "slug": "qr",
       "keyword": "QR",
       "caption_marker": "Comment QR",
-      "pdf_url": "https://sashi789.github.io/womm-media/pdf/qr.pdf",
+      "pdf_url": "https://sashi789.github.io/womm-media/pdf/qr-4db793cbeb850307.pdf",
       "dm_text": "Hey! Here's the PDF on how QR codes work: why they still scan when they're damaged, and how to scan safely.\n\n{url}\n\nIf it's useful, send it to someone who scans everything."
     }
+  ],
+  "require_follow": true,
+  "page_username": "that_works_on_my_machine",
+  "max_follow_nudges": 4,
+  "fail_open_after_errors": 2,
+  "first_dm": {
+    "text": "Hey! \ud83d\udc4b Want to know more about QR codes? Tap below and I'll send you the PDF.",
+    "button": "Send me the PDF",
+    "reply_word": "PDF",
+    "modes": [
+      "button",
+      "quick",
+      "text"
+    ]
+  },
+  "public_replies": [
+    "Check your DMs \ud83d\udce9",
+    "Sent! Check your DMs \ud83d\udcec",
+    "On its way, check your DMs \ud83d\udc40",
+    "Just sent it, check your DMs \u2728",
+    "Check your inbox \ud83d\udce5"
   ]
 }
