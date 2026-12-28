@@ -120,6 +120,11 @@ class T(unittest.TestCase):
         c = json.loads(bot.CONFIG.read_text()); c["flow"] = "direct"; c["allow_repeat"] = ["Ann"]; bot.CONFIG.write_text(json.dumps(c))
         self.comment("c1"); self.go(); self.comment("c2"); self.go(at=5); self.assertEqual(self.kinds(), ["file", "file"])
         self.comment("c3", "Bob"); self.comment("c4", "Bob"); self.go(at=9); self.assertEqual(self.kinds().count("file"), 3)
+    def test_a_check_with_nothing_new_does_not_touch_the_state_file(self):
+        self.comment(); self.go()                                   # first run changes the state
+        before = bot.STATE.read_text(); mtime = bot.STATE.stat().st_mtime_ns
+        self.go(at=5); self.go(at=10)                               # nothing new: no write at all (a write would mean a git commit and a Pages rebuild)
+        self.assertEqual(bot.STATE.read_text(), before); self.assertEqual(bot.STATE.stat().st_mtime_ns, mtime)
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)

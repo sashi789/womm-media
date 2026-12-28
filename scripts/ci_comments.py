@@ -277,12 +277,15 @@ def run(api=cc.call, now=None, dry=None, sleep=time.sleep):
     tok, uid, me = cc.token(), cc.CFG["ig_user_id"], cc.CFG["username"].lower()
     budget = int(cfg.get("max_dms_per_run", 25))
     opened = answered = 0
+    def snapshot():
+        return json.dumps({k: v for k, v in state.items() if k != "last_run"}, sort_keys=True)
+    before = snapshot()
     try:
         opened = step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep)
         answered = step_conversations(api, cfg, state, tok, uid, now, dry, sleep)
     finally:                                                    # never lose what step 1 did if step 2 breaks
-        state["last_run"] = now.isoformat()
-        if not dry:
+        if not dry and snapshot() != before:                    # write only when something changed: every commit triggers a Pages rebuild
+            state["last_run"] = now.isoformat()
             STATE.write_text(json.dumps(state, indent=2) + "\n")
     print(f"done: {opened} opened, {answered} answered{' (dry run)' if dry else ''}")
     return 0
