@@ -32,11 +32,12 @@
           "comment_id": "18035036276879677",
           "mode": "quick",
           "at": "2026-12-28T06:05:06.180423+00:00",
-          "nudges": 0,
-          "errors": 0
+          "nudges": 1,
+          "errors": 1,
+          "last_msg": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ1MTQ2NTYwMTg3NTozNDAyODIzNjY4NDE3MTAzMDEyNDQyNTk4MzE3NTkwNzAyMTk0MDk6MzMxNzUzMjQ3MjQ1NzQ2NjQyNDEyOTQyMTc0NTY5MTAzMzYZD"
         }
       }
     }
   },
-  "last_run": "2026-12-28T06:05:06.180423+00:00"
+  "last_run": "2026-12-28T06:07:20.903886+00:00"
 }
