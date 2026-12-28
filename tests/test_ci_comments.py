@@ -16,7 +16,7 @@ class Fake:
     """Simulated Instagram: media, comments, conversations, follow flags; records everything the bot sends."""
     def __init__(self):
         self.comments = []; self.convos = {}; self.follows = {}; self.sent = []; self.replies = []
-        self.reject = set(); self.profile_error = False; self.n = 0
+        self.reject = set(); self.profile_error = False; self.n = 0; self.reject_file = False
     def user_says(self, username, igsid, text, after=1):
         self.n += 1
         c = self.convos.setdefault(igsid, {"username": username, "msgs": []})
@@ -27,7 +27,8 @@ class Fake:
         if url.endswith("/replies"): self.replies.append(params["message"]); return {"id": "r"}
         if url.endswith("/messages"):
             rec, msg = json.loads(params["recipient"]), json.loads(params["message"])
-            kind = "button" if "attachment" in msg else ("quick" if "quick_replies" in msg else "text")
+            kind = ("file" if msg.get("attachment", {}).get("type") == "file" else "button") if "attachment" in msg else ("quick" if "quick_replies" in msg else "text")
+            if kind == "file" and self.reject_file: raise RuntimeError('Meta API error 400: {"error":{"code":100,"message":"file"}}')
             if kind in self.reject: raise RuntimeError('Meta API error 400: {"error":{"code":100,"message":"unsupported"}}')
             self.sent.append((rec, kind, msg)); return {"message_id": "x"}
         if url.endswith("/conversations"):
@@ -44,7 +45,7 @@ class T(unittest.TestCase):
     def setUp(self):
         d = Path(tempfile.mkdtemp()); bot.STATE = d / "state.json"; bot.CONFIG = d / "cfg.json"
         bot.CONFIG.write_text(json.dumps({"enabled": True, "dry_run": False, "max_dms_per_run": 25, "require_follow": True, "page_username": "that_works_on_my_machine",
-            "campaigns": [{"slug": "qr", "keyword": "QR", "pdf_url": "https://x/qr-abc.pdf", "dm_text": "Here: {url}"}]}))
+            "campaigns": [{"slug": "qr", "keyword": "QR", "pdf_url": "https://x/qr-abc.pdf", "dm_text": "Here: {url}", "dm_intro": "Here you go", "dm_outro": "Share it"}]}))
         self.f = Fake()
     def go(self, at=0, **kw): return bot.run(api=self.f, now=NOW + timedelta(minutes=at), sleep=lambda s: None, **kw)
     def state(self): return json.loads(bot.STATE.read_text())["campaigns"]["qr"]
@@ -65,8 +66,8 @@ class T(unittest.TestCase):
         self.assertEqual(self.state()["users"]["ann"]["mode"], "text")
     def test_following_user_gets_pdf_after_tapping(self):
         self.comment(); self.go(); self.f.follows["g1"] = True; self.f.user_says("Ann", "g1", "Send me the PDF", 2); self.go(at=5)
-        self.assertEqual(self.kinds(), ["button", "text"]); self.assertEqual(self.f.sent[1][0], {"id": "g1"}); self.assertIn("https://x/qr-abc.pdf", self.f.sent[1][2]["text"])
-        self.assertEqual(self.state()["users"]["ann"]["stage"], "done"); self.go(at=6); self.assertEqual(len(self.f.sent), 2)
+        self.assertEqual(self.kinds(), ["button", "text", "file", "text"]); self.assertEqual(self.f.sent[2][0], {"id": "g1"}); self.assertEqual(self.f.sent[2][2]["attachment"]["payload"]["url"], "https://x/qr-abc.pdf"); self.assertNotIn("http", self.f.sent[1][2]["text"] + self.f.sent[3][2]["text"])
+        self.assertEqual(self.state()["users"]["ann"]["stage"], "done"); self.go(at=6); self.assertEqual(len(self.f.sent), 4)
     def test_non_follower_is_gated_until_they_follow(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "Send me the PDF", 3); self.go(at=5)
         self.assertEqual(self.kinds(), ["button", "quick"]); self.assertIn("instagram.com/that_works_on_my_machine", self.f.sent[1][2]["text"]); self.assertNotIn("qr-abc", json.dumps(self.f.sent[1]))
@@ -74,7 +75,7 @@ class T(unittest.TestCase):
         self.go(at=6); self.assertEqual(len(self.f.sent), 2)                                              # no new message from her: silence
         self.f.user_says("Ann", "g1", "I'm following ✅", 7); self.go(at=8); self.assertEqual(len(self.f.sent), 3)   # still not following: nudge again
         self.f.follows["g1"] = True; self.f.user_says("Ann", "g1", "I'm following ✅", 9); self.go(at=10)
-        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"]); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
+        self.assertIn("file", self.kinds()); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
     def test_gives_up_after_max_nudges(self):
         c = json.loads(bot.CONFIG.read_text()); c["max_follow_nudges"] = 2; bot.CONFIG.write_text(json.dumps(c))
         self.comment(); self.go()
@@ -84,16 +85,19 @@ class T(unittest.TestCase):
         c = json.loads(bot.CONFIG.read_text()); c["on_check_error"] = "wait"; bot.CONFIG.write_text(json.dumps(c))
         self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 3); self.go(at=4)
         self.assertEqual(self.kinds(), ["button"]); self.f.user_says("Ann", "g1", "pdf?", 5); self.go(at=6)
-        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"])
+        self.assertIn("file", self.kinds())
     def test_unverifiable_follow_check_asks_then_trusts_second_tap(self):
         self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "Send me the PDF", 2); self.go(at=3)
         self.assertEqual(self.kinds(), ["button", "quick"]); self.assertNotIn("qr-abc", json.dumps(self.f.sent[1]))      # asked to follow, no PDF yet
         self.f.user_says("Ann", "g1", "I'm following ✅", 4); self.go(at=5)
-        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"]); self.assertFalse(self.state()["users"]["ann"]["verified"])
+        self.assertIn("file", self.kinds()); self.assertFalse(self.state()["users"]["ann"]["verified"])
     def test_allow_mode_delivers_immediately_when_check_unavailable(self):
         c = json.loads(bot.CONFIG.read_text()); c["on_check_error"] = "allow"; bot.CONFIG.write_text(json.dumps(c))
         self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 2); self.go(at=3)
-        self.assertEqual(self.kinds(), ["button", "text"])
+        self.assertEqual(self.kinds(), ["button", "text", "file", "text"])
+    def test_falls_back_to_a_link_if_the_file_is_refused(self):
+        self.f.follows["g1"] = True; self.f.reject_file = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 2); self.go(at=3)
+        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("https://x/qr-abc.pdf", self.f.sent[-1][2]["text"]); self.assertEqual(self.state()["users"]["ann"]["stage"], "done")
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)

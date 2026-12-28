@@ -90,6 +90,22 @@ def deliver_msg(camp):
     return {"text": camp["dm_text"].replace("{url}", camp["pdf_url"])}
 
 
+def deliver(api, uid, tok, igsid, cfg, camp):
+    """Send the PDF as a real file in the chat (no link, so no GitHub address is shown). Falls back to a link if Meta refuses the file."""
+    if cfg.get("deliver_as", "file") == "file":
+        try:
+            if camp.get("dm_intro"):
+                send(api, uid, tok, {"id": igsid}, {"text": camp["dm_intro"]})
+            send(api, uid, tok, {"id": igsid}, {"attachment": {"type": "file", "payload": {"url": camp["pdf_url"], "is_reusable": True}}})
+            if camp.get("dm_outro"):
+                send(api, uid, tok, {"id": igsid}, {"text": camp["dm_outro"]})
+            return "file"
+        except RuntimeError as e:
+            print(f"[{camp['slug']}] sending the PDF as a file failed (code {err_code(e)}): {str(e)[:140]}; falling back to a link")
+    send(api, uid, tok, {"id": igsid}, deliver_msg(camp))
+    return "link"
+
+
 # ---------------------------------------------------------------- step 1: new comments
 def step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep):
     sent = 0
@@ -216,10 +232,10 @@ def step_conversations(api, cfg, state, tok, uid, now, dry, sleep):
             continue
         try:
             if following:
-                send(api, uid, tok, {"id": igsid}, deliver_msg(camp))
+                how = deliver(api, uid, tok, igsid, cfg, camp)
                 v["stage"] = "done"
                 v["verified"] = verified
-                print(f"[{slug}] sent the PDF to @{user}{'' if verified else ' (follow not verified)'}")
+                print(f"[{slug}] sent the PDF to @{user} as a {how}{'' if verified else ' (follow not verified)'}")
             else:
                 v["nudges"] += 1
                 if v["nudges"] > cfg.get("max_follow_nudges", 4):
