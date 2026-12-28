@@ -14,14 +14,13 @@
           "mode": "button",
           "at": "2026-12-28T00:15:57.529264+00:00",
           "nudges": 1,
-          "errors": 2,
-          "last_msg": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ1MTQ2NTYwMTg3NTozNDAyODIzNjY4NDE3MTAzMDEyNDQyNTk5MDMzNjIzMjkxMTI0MDI6MzMxNzQ5NDMwNjU3MDQ2Mjk1MjcwMjQ3ODMzMzE0MjYzMDQZD"
+          "errors": 2
         },
         "veresh_s": {
           "stage": "asked",
           "comment_id": "18078970982490239",
           "mode": "button",
-          "at": "2026-12-28T05:37:30+00:00",
+          "at": "2026-12-28T05:37:17+00:00",
           "nudges": 0,
           "errors": 0
         }
