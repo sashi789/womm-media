@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2026-12-27 18:24 UTC",
+  "pulled_at": "2026-12-28 23:15 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AqOk-7LtM06RgWCcwVxELL8\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"As8vFIF-haEAMt2AzMfo19m\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -498,6 +498,14 @@
       "likes": 1,
       "comments": 0,
       "link": "https://www.instagram.com/reel/Dg6fjXNBWtz/"
+    },
+    {
+      "date": "2026-12-27",
+      "name": "qrpay",
+      "media_id": "18134708617872672",
+      "likes": 2,
+      "comments": 6,
+      "link": "https://www.instagram.com/reel/DheKbeYTpWU/"
     }
   ]
 }
