@@ -268,6 +268,9 @@ def run(api=cc.call, now=None, dry=None, sleep=time.sleep):
     if not cfg.get("enabled"):
         print("comments.json: enabled is false; nothing to do.")
         return 0
+    def snapshot():
+        return json.dumps({k: v for k, v in state.items() if k != "last_run"}, sort_keys=True)
+    before = snapshot()                                           # taken before the migration so a migration counts as a change
     for st in state["campaigns"].values():                       # migrate the first version's state
         st.setdefault("users", {})
         for u in st.pop("done_users", []):
@@ -277,9 +280,6 @@ def run(api=cc.call, now=None, dry=None, sleep=time.sleep):
     tok, uid, me = cc.token(), cc.CFG["ig_user_id"], cc.CFG["username"].lower()
     budget = int(cfg.get("max_dms_per_run", 25))
     opened = answered = 0
-    def snapshot():
-        return json.dumps({k: v for k, v in state.items() if k != "last_run"}, sort_keys=True)
-    before = snapshot()
     try:
         opened = step_comments(api, cfg, state, tok, uid, me, now, dry, budget, sleep)
         answered = step_conversations(api, cfg, state, tok, uid, now, dry, sleep)
