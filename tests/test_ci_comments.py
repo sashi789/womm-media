@@ -81,9 +81,19 @@ class T(unittest.TestCase):
         for i in range(4): self.f.user_says("Ann", "g1", f"hi {i}", 2 + i * 2); self.go(at=3 + i * 2)
         self.assertEqual(self.state()["users"]["ann"]["stage"], "gave_up"); self.assertEqual(self.kinds().count("quick"), 2)
     def test_follow_check_error_fails_open_after_two_tries(self):
+        c = json.loads(bot.CONFIG.read_text()); c["on_check_error"] = "wait"; bot.CONFIG.write_text(json.dumps(c))
         self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 3); self.go(at=4)
         self.assertEqual(self.kinds(), ["button"]); self.f.user_says("Ann", "g1", "pdf?", 5); self.go(at=6)
         self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"])
+    def test_unverifiable_follow_check_asks_then_trusts_second_tap(self):
+        self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "Send me the PDF", 2); self.go(at=3)
+        self.assertEqual(self.kinds(), ["button", "quick"]); self.assertNotIn("qr-abc", json.dumps(self.f.sent[1]))      # asked to follow, no PDF yet
+        self.f.user_says("Ann", "g1", "I'm following ✅", 4); self.go(at=5)
+        self.assertEqual(self.kinds()[-1], "text"); self.assertIn("qr-abc", self.f.sent[-1][2]["text"]); self.assertFalse(self.state()["users"]["ann"]["verified"])
+    def test_allow_mode_delivers_immediately_when_check_unavailable(self):
+        c = json.loads(bot.CONFIG.read_text()); c["on_check_error"] = "allow"; bot.CONFIG.write_text(json.dumps(c))
+        self.f.profile_error = True; self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 2); self.go(at=3)
+        self.assertEqual(self.kinds(), ["button", "text"])
     def test_reply_older_than_window_expires(self):
         self.comment(); self.go(); self.f.user_says("Ann", "g1", "pdf", 5); self.go(at=60 * 25)
         self.assertEqual(len(self.f.sent), 1)

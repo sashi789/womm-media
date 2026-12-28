@@ -195,13 +195,21 @@ def step_conversations(api, cfg, state, tok, uid, now, dry, sleep):
                 check_err = e
         else:
             following = True
+        verified = check_err is None
         if check_err is not None:
             v["errors"] += 1
-            print(f"[{slug}] @{user}: follow check failed ({v['errors']}x, code {err_code(check_err)}): {str(check_err)[:120]}")
-            if v["errors"] < cfg.get("fail_open_after_errors", 2):
+            mode = cfg.get("on_check_error", "honor")
+            print(f"[{slug}] @{user}: follow check failed ({v['errors']}x, code {err_code(check_err)}): {str(check_err)[:100]}")
+            if mode == "allow":
+                following = True
+            elif mode == "honor":                                  # cannot verify: ask them to follow, then trust their second tap
+                following = v["stage"] == "gated"
+                print(f"[{slug}] @{user}: UNVERIFIED ({'delivering on their word' if following else 'asking them to follow'})")
+            elif v["errors"] < cfg.get("fail_open_after_errors", 2):  # "wait": stay silent until the check works
                 continue
-            print(f"[{slug}] @{user}: GATE BYPASSED because the follow check keeps failing")
-            following = True
+            else:
+                print(f"[{slug}] @{user}: GATE BYPASSED because the follow check keeps failing")
+                following = True
         v["last_msg"] = msg["id"]
         if dry:
             print(f"[{slug}] DRY RUN @{user}: following={following} -> would {'send the PDF' if following else 'ask them to follow'}")
@@ -210,7 +218,8 @@ def step_conversations(api, cfg, state, tok, uid, now, dry, sleep):
             if following:
                 send(api, uid, tok, {"id": igsid}, deliver_msg(camp))
                 v["stage"] = "done"
-                print(f"[{slug}] sent the PDF to @{user}")
+                v["verified"] = verified
+                print(f"[{slug}] sent the PDF to @{user}{'' if verified else ' (follow not verified)'}")
             else:
                 v["nudges"] += 1
                 if v["nudges"] > cfg.get("max_follow_nudges", 4):
