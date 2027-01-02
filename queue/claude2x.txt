@@ -1,0 +1,13 @@
+thumb_seconds: 0.8
+---
+Claude is giving paid plans double usage until January 3 at 4 pm PT. Your five-hour and weekly limits go twice as far, automatically, in the apps and in Claude Code (not the API, not free plans).
+
+Want a list of things to build? Comment BUILD and I'll DM you a short guide: the exact terms, how to make the most of it, and 16 things worth building.
+
+Send this to someone who hits their limit every week.
+
+What are you going to build with it?
+
+Works On My Machine, Episode 80
+
+#claude #claudecode #aitools #ai #coding
