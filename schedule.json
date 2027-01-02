@@ -496,7 +496,9 @@
       "date": "2027-01-02",
       "slot": "am",
       "name": "claude2x",
-      "status": "queued"
+      "status": "posted",
+      "link": "https://www.instagram.com/reel/Dhrs2T8TnS7/",
+      "media_id": "17888328018627656"
     }
   ]
 }
