@@ -1,7 +1,7 @@
 {
-  "pulled_at": "2027-01-01 20:43 UTC",
+  "pulled_at": "2027-01-02 18:53 UTC",
   "insights_available": false,
-  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Arx6RG9kvYiJftLJd-Wxjkm\"}}",
+  "insights_error": "Meta API error 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFFv8LF5S7kcScJ2Q7s8yY0\"}}",
   "reels": [
     {
       "date": "2026-11-12",
@@ -506,6 +506,14 @@
       "likes": 2,
       "comments": 6,
       "link": "https://www.instagram.com/reel/DheKbeYTpWU/"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "claude2x",
+      "media_id": "17888328018627656",
+      "likes": 1,
+      "comments": 0,
+      "link": "https://www.instagram.com/reel/Dhrs2T8TnS7/"
     }
   ]
 }
