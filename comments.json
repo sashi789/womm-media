@@ -12,6 +12,17 @@
       "dm_intro": "Here you go! \ud83d\udcc4 How QR codes work, why they still scan when they're damaged, and how to scan safely:",
       "dm_outro": "If it's useful, send it to someone who scans everything.",
       "image_url": "https://sashi789.github.io/womm-media/pdf/4db793cbeb850307/How-QR-Codes-Work.png"
+    },
+    {
+      "slug": "claude2x",
+      "keyword": "BUILD",
+      "caption_marker": "Comment BUILD",
+      "pdf_url": "https://sashi789.github.io/womm-media/pdf/1075fcb435b4083c/Claude-double-usage-what-to-build-before-Jan-3.pdf",
+      "image_url": "https://sashi789.github.io/womm-media/pdf/1075fcb435b4083c/Claude-double-usage-what-to-build-before-Jan-3.png",
+      "dm_text": "Hey! Here's the guide: the exact terms of the double-usage offer, how to make the most of it, and 16 things worth building.\n\n{url}",
+      "dm_intro": "Here you go! \ud83d\udcc4 Claude double usage: what to build before Jan 3:",
+      "dm_outro": "If it's useful, send it to someone who needs it.",
+      "first_dm_text": "Hey! \ud83d\udc4b Want to know more about Claude double usage: what to build before Jan 3? Tap below and I'll send you the PDF."
     }
   ],
   "require_follow": true,
